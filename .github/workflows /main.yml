@@ -1,0 +1,32 @@
+
+name: Build MAC Changer Java
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Compile Java
+        run: javac main.java
+
+      - name: Package JAR
+        run: jar --create --file MacChanger.jar --main-class main *.class
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MacChanger-Java
+          path: |
+            MacChanger.jar
+            *.class
